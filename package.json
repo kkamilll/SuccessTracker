@@ -1,0 +1,14 @@
+{
+  "name": "success-tracker",
+  "version": "1.0.0",
+  "description": "Minimalist goal tracker with list and calendar views, built with Node.js and native SQLite.",
+  "author": "Kamil (https://github.com/kkamilll)",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}

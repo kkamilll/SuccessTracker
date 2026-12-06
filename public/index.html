@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>SuccessTracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%232f9e63'/%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <header>
+      <div class="title-row">
+        <div>
+          <h1>My Goals</h1>
+          <div class="stat" id="stat"></div>
+        </div>
+        <div class="view-switch" id="viewSwitch" role="tablist" aria-label="View mode">
+          <button type="button" data-view="list" class="active" role="tab" aria-selected="true">List</button>
+          <button type="button" data-view="calendar" role="tab" aria-selected="false">Calendar</button>
+        </div>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-bar" id="bar"></div>
+      </div>
+    </header>
+
+    <section class="calendar" id="calendar" hidden aria-label="Goals calendar">
+      <div class="cal-head">
+        <div class="cal-title-wrap">
+          <strong class="cal-title" id="calTitle"></strong>
+          <button type="button" class="today-btn" id="todayBtn" hidden>Today</button>
+        </div>
+        <div class="cal-nav">
+          <button type="button" id="prevMonth" aria-label="Previous month" title="Previous month">‹</button>
+          <button type="button" id="nextMonth" aria-label="Next month" title="Next month">›</button>
+        </div>
+      </div>
+      <div class="cal-weekdays" aria-hidden="true">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </section>
+
+    <form id="form" autocomplete="off">
+      <input type="text" id="text" placeholder="What do you want to achieve?" maxlength="200" aria-label="New goal" required>
+      <input type="date" id="due" aria-label="Due date" title="Optional due date">
+      <button type="submit" id="submit">Add</button>
+    </form>
+
+    <div class="toolbar" id="toolbar">
+      <nav class="filters" id="filters" aria-label="Filter">
+        <button type="button" data-filter="all" class="active">All</button>
+        <button type="button" data-filter="active">Active</button>
+        <button type="button" data-filter="done">Completed</button>
+      </nav>
+      <input type="search" id="search" class="search" placeholder="Search…" aria-label="Search goals" hidden>
+    </div>
+
+    <div class="day-heading" id="dayHeading" hidden></div>
+
+    <ul id="list" aria-live="polite"></ul>
+
+    <footer>
+      <div class="footer-left">
+        <button type="button" class="link subtle" id="exportBtn" hidden title="Download JSON backup">Export JSON</button>
+      </div>
+      <button type="button" class="link danger-link" id="clear" hidden>Clear completed</button>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status">
+    <span id="toastMsg"></span>
+    <button type="button" class="toast-btn" id="toastAction" hidden>Undo</button>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
